@@ -236,6 +236,11 @@
   .f-links{display:flex;justify-content:center;flex-wrap:wrap;gap:30px;font-size:.9rem;margin-bottom:56px;}
   .f-links a:hover{color:#fff;}
   .f-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:28px;font-size:.78rem;letter-spacing:.05em;}
+  .powered-by{margin-top:16px;font-size:.78rem;color:rgba(255,255,255,.4);}
+  .powered-by a{display:inline-flex;align-items:center;gap:7px;margin-left:4px;vertical-align:middle;transition:opacity .3s var(--ease);}
+  .powered-by svg{width:22px;height:15px;}
+  .powered-by b{font-weight:600;letter-spacing:.12em;color:rgba(255,255,255,.75);transition:color .3s var(--ease);}
+  .powered-by a:hover b{color:#fff;}
 
   /* ---------- Social ---------- */
   .socials{display:flex;gap:12px;}
@@ -491,6 +496,12 @@
       <a class="js-im" href="#book">iMessage</a>
     </div>
     <div class="f-bottom">© <span id="year"></span> ISALUX Nails. <span data-i18n="foot.rights">All rights reserved.</span></div>
+    <div class="powered-by">Powered by <a href="https://dgpulido2000-eng.github.io/nexo-growth-web/" target="_blank" rel="noopener" aria-label="Nexo Growth">
+      <svg viewBox="0 0 38 26" fill="none" aria-hidden="true">
+        <path d="M1 25 L12 9 L17 15 L24 3 L37 25 Z" fill="url(#nexoGrad)"/>
+        <path d="M21.5 7 L24 3 L26.6 7.4 L24.6 6.4 L23 7.6 Z" fill="#fff"/>
+        <defs><linearGradient id="nexoGrad" x1="0" y1="0" x2="38" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#00C805"/><stop offset="1" stop-color="#5BFF6A"/></linearGradient></defs>
+      </svg><b>NEXO GROWTH</b></a></div>
   </div>
 </footer>
 
