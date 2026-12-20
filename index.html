@@ -564,6 +564,25 @@ const I18N = {
   }
 };
 
+/* Siempre abrir en el inicio (logo), aunque el link traiga #seccion
+   o el navegador recuerde la posición anterior */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+scrollTo(0, 0);
+addEventListener("load", () => scrollTo(0, 0));
+
+/* Los links internos bajan a su sección sin agregar #... a la dirección */
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const id = a.getAttribute("href").slice(1);
+  const target = id ? document.getElementById(id) : null;
+  if (!target) return;
+  e.preventDefault();
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  target.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+});
+
 let lang = localStorage.getItem("isalux-lang") || ((navigator.language||"en").toLowerCase().startsWith("es") ? "es" : "en");
 
 function setLinks(){
