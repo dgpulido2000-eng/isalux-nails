@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISALUX Nails | Custom Nail Art</title>
+<meta name="description" content="ISALUX Nails: custom nail art designed to make you feel beautiful and confident. Book your appointment by WhatsApp or iMessage.">
+<meta name="theme-color" content="#F0A7B9">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ISALUX Nails">
+<meta property="og:title" content="ISALUX Nails | Custom Nail Art">
+<meta property="og:description" content="Every set, a little piece of art. Book by WhatsApp or iMessage.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --blush:#F0A7B9;          /* rosa del logo */
+    --blush-deep:#D97F97;
+    --blush-soft:#FBE3EA;
+    --blush-mist:#FFF5F8;
+    --white:#FFFFFF;
+    --ink:#2B1F26;
+    --ink-soft:#4A3A42;
+    --muted:#7C6B73;
+    --line:rgba(43,31,38,.10);
+    --silver:#C9CBD2;
+    --chrome:linear-gradient(120deg,#ffffff 0%,#d4d6dc 16%,#8f919a 32%,#f7f7f9 48%,#b3b5bd 64%,#eef0f3 80%,#9a9ca5 100%);
+    --chrome-text:linear-gradient(100deg,#6f7079 0%,#b9bbc4 22%,#ffffff 40%,#9fa1aa 58%,#e9eaee 76%,#7d7f88 100%);
+    --shadow:0 30px 70px -20px rgba(120,50,75,.28);
+    --shadow-sm:0 12px 30px -12px rgba(120,50,75,.25);
+    --ease:cubic-bezier(.22,1,.36,1);
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --sans:'Manrope',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:90px;}
+  body{font-family:var(--sans);color:var(--ink);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  button{font:inherit;}
+  ::selection{background:var(--blush);color:var(--ink);}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 32px;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+  /* ---------- Type ---------- */
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.74rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--blush-deep);}
+  .eyebrow::before{content:'';width:34px;height:1px;background:currentColor;opacity:.6;}
+  .display{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.01em;}
+  .display em{font-style:italic;font-weight:400;}
+  h2.display{font-size:clamp(2.4rem,5vw,4.1rem);margin:18px 0 22px;}
+  .lead{font-size:1.08rem;color:var(--muted);max-width:34em;}
+  .chrome-text{background:var(--chrome-text);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite;}
+  @keyframes sheen{to{background-position:-200% 0;}}
+
+  /* ---------- Buttons ---------- */
+  .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;border-radius:100px;font-weight:600;font-size:.95rem;letter-spacing:.01em;cursor:pointer;border:none;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .35s var(--ease),color .35s var(--ease);}
+  .btn svg{width:19px;height:19px;flex:0 0 19px;}
+  .btn::after{content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .8s var(--ease);}
+  .btn:hover::after{left:140%;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-dark{background:var(--ink);color:#fff;box-shadow:0 14px 30px -12px rgba(43,31,38,.55);}
+  .btn-dark:hover{box-shadow:0 20px 40px -14px rgba(43,31,38,.6);}
+  .btn-chrome{background:var(--chrome);background-size:180% 100%;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 12px 28px -12px rgba(60,60,70,.5);}
+  .btn-chrome:hover{background-position:100% 0;}
+  .btn-ghost{background:rgba(255,255,255,.55);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+  .btn-ghost:hover{background:#fff;}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease);}
+  .reveal.in{opacity:1;transform:none;}
+  .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+
+  /* ---------- Header ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:100;transition:padding .4s var(--ease);padding:18px 0;}
+  .nav-shell{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:10px 12px 10px 22px;border-radius:100px;background:rgba(255,255,255,.55);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 10px 40px -20px rgba(120,50,75,.35);transition:background .4s var(--ease),box-shadow .4s var(--ease);}
+  header.scrolled{padding:10px 0;}
+  header.scrolled .nav-shell{background:rgba(255,255,255,.82);}
+  .brand{display:flex;flex-direction:column;align-items:center;line-height:1;padding:2px 0;}
+  .brand .wm{font-family:var(--serif);font-weight:600;font-size:1.75rem;letter-spacing:.06em;background:linear-gradient(180deg,#d9dade 0%,#8a8c95 38%,#5f6069 52%,#b9bbc3 70%,#7b7d86 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9));}
+  .brand .sub{display:flex;align-items:center;gap:6px;font-family:var(--serif);font-size:.56rem;letter-spacing:.55em;color:var(--ink-soft);margin-top:2px;padding-left:.55em;}
+  .brand .sub::before,.brand .sub::after{content:'';width:12px;height:1px;background:currentColor;opacity:.5;}
+  nav ul{display:flex;gap:34px;list-style:none;}
+  nav a{font-size:.9rem;font-weight:500;color:var(--ink-soft);position:relative;padding:4px 0;}
+  nav a::after{content:'';position:absolute;left:50%;bottom:-3px;width:0;height:1px;background:var(--ink);transition:width .35s var(--ease),left .35s var(--ease);}
+  nav a:hover::after{width:100%;left:0;}
+  .nav-right{display:flex;align-items:center;gap:12px;}
+  .lang{display:flex;padding:3px;border-radius:100px;background:rgba(43,31,38,.06);}
+  .lang button{border:none;background:none;padding:7px 12px;border-radius:100px;font-size:.74rem;font-weight:700;letter-spacing:.08em;color:var(--muted);cursor:pointer;transition:all .3s var(--ease);}
+  .lang button.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(43,31,38,.12);}
+  .nav-cta{padding:12px 22px;font-size:.85rem;}
+  .burger{display:none;width:44px;height:44px;border-radius:50%;border:none;background:rgba(43,31,38,.06);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;}
+  .burger span{width:18px;height:1.5px;background:var(--ink);transition:transform .3s var(--ease),opacity .3s;}
+  .burger.open span:nth-child(1){transform:translateY(3.25px) rotate(45deg);}
+  .burger.open span:nth-child(2){transform:translateY(-3.25px) rotate(-45deg);}
+  .mobile-menu{position:fixed;inset:0;z-index:90;background:linear-gradient(160deg,var(--blush-mist),var(--blush-soft));display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;opacity:0;pointer-events:none;transition:opacity .4s var(--ease);}
+  .mobile-menu.open{opacity:1;pointer-events:auto;}
+  .mobile-menu a{font-family:var(--serif);font-size:2.4rem;font-weight:500;}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:140px 0 90px;overflow:hidden;background:
+      radial-gradient(60% 70% at 85% 30%,rgba(240,167,185,.55),transparent 70%),
+      radial-gradient(50% 60% at 10% 90%,rgba(201,203,210,.45),transparent 70%),
+      linear-gradient(180deg,var(--blush-mist),#fff);}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;}
+  .hero-logo{width:min(560px,100%);margin:22px 0 26px -10px;filter:drop-shadow(0 18px 30px rgba(120,50,75,.22));}
+  .hero h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.15;color:var(--ink);max-width:16em;}
+  .hero h2 em{font-style:italic;color:var(--blush-deep);}
+  .hero .lead{margin:18px 0 34px;}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;}
+  .hero-art{position:relative;justify-self:center;width:min(440px,100%);}
+  .arch{position:relative;aspect-ratio:3/4.1;border-radius:999px 999px 28px 28px;padding:10px;background:var(--chrome);box-shadow:var(--shadow);}
+  .arch-inner{width:100%;height:100%;border-radius:999px 999px 20px 20px;overflow:hidden;}
+  .arch-inner img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s var(--ease);}
+  .arch:hover .arch-inner img{transform:scale(1.02);}
+  .float-card{position:absolute;left:-46px;bottom:56px;display:flex;align-items:center;gap:14px;padding:14px 20px 14px 14px;border-radius:20px;background:rgba(255,255,255,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow-sm),inset 0 0 0 1px rgba(255,255,255,.8);animation:bob 6s ease-in-out infinite;}
+  .float-card .ic{width:42px;height:42px;border-radius:50%;background:var(--blush-soft);display:grid;place-items:center;}
+  .float-card .ic svg{width:22px;height:22px;}
+  .float-card b{display:block;font-size:.86rem;}
+  .float-card small{font-size:.76rem;color:var(--muted);}
+  @keyframes bob{50%{transform:translateY(-10px);}}
+  .sparkle{position:absolute;width:26px;height:26px;animation:twinkle 3.2s ease-in-out infinite;pointer-events:none;}
+  .sparkle svg{width:100%;height:100%;filter:drop-shadow(0 2px 4px rgba(90,90,100,.3));}
+  @keyframes twinkle{0%,100%{transform:scale(.6) rotate(0);opacity:.35;}50%{transform:scale(1.1) rotate(45deg);opacity:1;}}
+  .scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);}
+  .scroll-cue span{width:1px;height:42px;background:linear-gradient(var(--muted),transparent);animation:cue 2s var(--ease) infinite;transform-origin:top;}
+  @keyframes cue{0%{transform:scaleY(0);}60%{transform:scaleY(1);}100%{transform:scaleY(1);opacity:0;}}
+
+  /* ---------- Marquee ---------- */
+  .marquee{background:var(--ink);padding:26px 0;overflow:hidden;white-space:nowrap;}
+  .marquee-track{display:inline-flex;animation:marq 38s linear infinite;}
+  .marquee-track span{color:#EDE6EA;font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,3vw,2.3rem);padding:0 28px;display:inline-flex;align-items:center;gap:56px;}
+  .marquee-track span::after{content:'✦';font-style:normal;font-size:.9rem;color:var(--blush);}
+  @keyframes marq{to{transform:translateX(-50%);}}
+
+  /* ---------- Sections ---------- */
+  .section{padding:140px 0;position:relative;}
+  .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:90px;align-items:center;}
+  .about-media{position:relative;height:620px;}
+  .about-media .ph{position:absolute;overflow:hidden;box-shadow:var(--shadow);}
+  .about-media .ph img{width:100%;height:100%;object-fit:cover;}
+  .about-media .ph-a{left:0;top:0;width:68%;height:86%;border-radius:220px 220px 24px 24px;}
+  .about-media .ph-b{right:0;bottom:0;width:48%;height:52%;border-radius:24px;border:8px solid #fff;}
+  .about-media .ring{position:absolute;right:6%;top:6%;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;}
+  .about-media .ring svg{width:100%;height:100%;animation:spin 22s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .mission{font-family:var(--serif);font-size:clamp(1.25rem,1.9vw,1.5rem);line-height:1.55;color:var(--ink-soft);border-left:1px solid var(--blush);padding-left:26px;margin:6px 0 34px;}
+  .mission::first-letter{font-size:3.4em;float:left;line-height:.8;padding:8px 10px 0 0;color:var(--blush-deep);}
+  .values{display:flex;flex-wrap:wrap;gap:12px;}
+  .values li{list-style:none;padding:11px 20px;border-radius:100px;font-size:.85rem;font-weight:600;background:var(--blush-mist);box-shadow:inset 0 0 0 1px var(--blush-soft);display:flex;align-items:center;gap:9px;}
+  .values li::before{content:'✦';color:var(--blush-deep);font-size:.75rem;}
+
+  /* ---------- Gallery ---------- */
+  .gallery{background:linear-gradient(180deg,#fff,var(--blush-mist));}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;}
+  .section-head .lead{max-width:26em;}
+  .g-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:start;}
+  .g-item{position:relative;border-radius:26px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/4;background:var(--blush-soft);box-shadow:var(--shadow-sm);border:none;padding:0;}
+  .g-item:nth-child(2){margin-top:60px;}
+  .g-item:nth-child(4){margin-top:60px;}
+  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease);}
+  .g-item:hover img{transform:scale(1.07);}
+  .g-item::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(43,31,38,.45));opacity:0;transition:opacity .5s var(--ease);}
+  .g-item:hover::after{opacity:1;}
+  .g-cta{cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:28px;text-align:left;background:var(--chrome);color:var(--ink);}
+  .g-cta::after{display:none;}
+  .g-cta .display{font-size:2.1rem;line-height:1.05;}
+  .g-cta .arrow{width:54px;height:54px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .4s var(--ease);}
+  .g-cta:hover .arrow{transform:rotate(-45deg);}
+  .g-cta small{display:block;font-size:.85rem;color:var(--ink-soft);margin-top:10px;font-family:var(--sans);}
+
+  .lightbox{position:fixed;inset:0;z-index:200;background:rgba(30,20,26,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:40px;opacity:0;pointer-events:none;transition:opacity .4s var(--ease);}
+  .lightbox.open{opacity:1;pointer-events:auto;}
+  .lightbox img{max-height:88vh;max-width:min(92vw,720px);border-radius:20px;box-shadow:0 40px 80px rgba(0,0,0,.5);transform:scale(.94);transition:transform .5s var(--ease);}
+  .lightbox.open img{transform:none;}
+  .lb-btn{position:absolute;width:52px;height:52px;border-radius:50%;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:1.4rem;cursor:pointer;transition:background .3s;}
+  .lb-btn:hover{background:rgba(255,255,255,.25);}
+  .lb-close{top:24px;right:24px;}.lb-prev{left:24px;top:50%;transform:translateY(-50%);}.lb-next{right:24px;top:50%;transform:translateY(-50%);}
+
+  /* ---------- Booking ---------- */
+  .booking{padding:40px 0 140px;background:var(--blush-mist);}
+  .book-panel{position:relative;overflow:hidden;border-radius:40px;padding:90px 80px;background:
+      radial-gradient(55% 80% at 100% 0%,rgba(255,255,255,.65),transparent 60%),
+      linear-gradient(135deg,#F6C2D0 0%,var(--blush) 55%,#E996AB 100%);box-shadow:var(--shadow);}
+  .book-panel .eyebrow{color:var(--ink-soft);}
+  .book-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+  .book-panel .lead{color:var(--ink-soft);}
+  .channels{display:grid;gap:16px;}
+  .channel{display:flex;align-items:center;gap:20px;padding:22px 24px;border-radius:24px;background:rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),var(--shadow-sm);transition:transform .4s var(--ease),background .4s var(--ease);}
+  .channel:hover{transform:translateY(-4px);background:#fff;}
+  .channel .ic{width:58px;height:58px;flex:0 0 58px;border-radius:18px;display:grid;place-items:center;}
+  .channel .ic svg{width:28px;height:28px;}
+  .ic-wa{background:#25D366;color:#fff;}
+  .ic-im{background:linear-gradient(180deg,#5BF675,#0CBD2A);color:#fff;}
+  .channel b{display:block;font-size:1.08rem;}
+  .channel small{color:var(--muted);font-size:.85rem;}
+  .channel .go{margin-left:auto;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:0 0 42px;transition:transform .4s var(--ease);}
+  .channel:hover .go{transform:translateX(4px);}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;}
+  .step{border-top:1px solid rgba(43,31,38,.2);padding-top:16px;}
+  .step .n{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--ink);}
+  .step p{font-size:.88rem;color:var(--ink-soft);line-height:1.5;}
+  .book-panel .sparkle{width:34px;height:34px;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:rgba(255,255,255,.7);padding:90px 0 36px;text-align:center;}
+  footer .f-logo{width:260px;margin:0 auto 26px;}
+  footer .tag{font-family:var(--serif);font-style:italic;font-size:1.4rem;color:#fff;margin-bottom:30px;}
+  .f-links{display:flex;justify-content:center;flex-wrap:wrap;gap:30px;font-size:.9rem;margin-bottom:56px;}
+  .f-links a:hover{color:#fff;}
+  .f-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:28px;font-size:.78rem;letter-spacing:.05em;}
+
+  /* ---------- Floating WhatsApp (mobile) ---------- */
+  .fab{position:fixed;right:18px;bottom:18px;z-index:80;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:none;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.6);transform:translateY(120px);transition:transform .5s var(--ease);}
+  .fab.show{transform:none;}
+  .fab svg{width:30px;height:30px;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1024px){
+    .about-grid{gap:56px;}
+    .book-panel{padding:70px 48px;}
+    .book-grid{gap:44px;}
+  }
+  @media (max-width:900px){
+    nav,.nav-cta{display:none;}
+    .burger{display:flex;}
+    .hero{padding:120px 0 90px;}
+    .hero-grid,.about-grid,.book-grid{grid-template-columns:1fr;}
+    .hero-art{width:min(340px,82%);margin-top:10px;}
+    .float-card{left:-24px;}
+    .about-media{height:520px;max-width:520px;}
+    .section{padding:100px 0;}
+    .section-head{flex-direction:column;align-items:flex-start;gap:6px;}
+    .g-grid{grid-template-columns:repeat(2,1fr);gap:14px;}
+    .g-item:nth-child(4){margin-top:0;}
+    .g-item:nth-child(3){margin-top:-60px;}
+    .fab{display:grid;}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 20px;}
+    .nav-shell{padding:8px 8px 8px 16px;}
+    .brand .wm{font-size:1.5rem;}
+    .hero-logo{margin-left:-6px;}
+    .btn{width:100%;}
+    .about-media{height:440px;}
+    .about-media .ring{width:90px;height:90px;}
+    .book-panel{padding:56px 24px;border-radius:30px;}
+    .steps{grid-template-columns:1fr;}
+    .g-cta .display{font-size:1.6rem;}
+    .g-cta{padding:20px;}
+    .float-card{left:-14px;bottom:30px;padding:10px 14px 10px 10px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Íconos y estrella reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="chromeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#b4b6be"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".75" stop-color="#8f919a"/><stop offset="1" stop-color="#e6e7eb"/>
+    </linearGradient>
+  </defs>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 0C12.6 7.4 16.6 11.4 24 12 16.6 12.6 12.6 16.6 12 24 11.4 16.6 7.4 12.6 0 12 7.4 11.4 11.4 7.4 12 0Z" fill="url(#chromeGrad)" stroke="rgba(90,80,88,.35)" stroke-width=".4"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.29A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5C6.2 2.5 1.5 6.6 1.5 11.6c0 2.9 1.6 5.4 4 7.1-.1 1.2-.6 2.6-1.6 3.6 0 0 2.9.1 5.3-1.8.9.2 1.8.3 2.8.3 5.8 0 10.5-4.1 10.5-9.2S17.8 2.5 12 2.5Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header id="header">
+  <div class="wrap">
+    <div class="nav-shell">
+      <a href="#top" class="brand" aria-label="ISALUX Nails"><span class="wm">ISALUX</span><span class="sub">NAILS</span></a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+          <li><a href="#book" data-i18n="nav.book">Book</a></li>
+        </ul>
+      </nav>
+      <div class="nav-right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es">ES</button>
+        </div>
+        <a href="#book" class="btn btn-dark nav-cta" data-i18n="nav.cta">Book now</a>
+        <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" data-i18n="nav.about">About</a>
+  <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+  <a href="#book" data-i18n="nav.book">Book</a>
+</div>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow reveal" data-i18n="hero.eyebrow">Custom nail art</span>
+        <h1 class="reveal d1"><img class="hero-logo" src="assets/img/logo.png" alt="ISALUX Nails"></h1>
+        <h2 class="reveal d2" data-i18n-html="hero.title">Every set, <em>a little piece of art.</em></h2>
+        <p class="lead reveal d3" data-i18n="hero.lead">Nail art designed to express your creativity, personality and individuality, so you leave feeling beautiful and confident.</p>
+        <div class="hero-ctas reveal d4">
+          <a class="btn btn-dark js-wa" href="#book" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i18n="cta.wa">Book on WhatsApp</span></a>
+          <a class="btn btn-chrome js-im" href="#book"><svg><use href="#i-msg"/></svg><span data-i18n="cta.im">Text on iMessage</span></a>
+        </div>
+      </div>
+
+      <div class="hero-art reveal d2" id="heroArt">
+        <div class="arch"><div class="arch-inner"><img src="assets/img/nails-pink.jpg" alt="Pink almond nails with chrome stripes and crystals by ISALUX Nails" data-i18n-alt="alt.pink" fetchpriority="high"></div></div>
+        <div class="float-card">
+          <div class="ic"><svg><use href="#star"/></svg></div>
+          <div><b data-i18n="hero.card1">Made by hand</b><small data-i18n="hero.card2">Every set, one of a kind</small></div>
+        </div>
+        <i class="sparkle" style="top:-14px;right:18%;"><svg><use href="#star"/></svg></i>
+        <i class="sparkle" style="top:22%;right:-22px;width:18px;height:18px;animation-delay:1.1s"><svg><use href="#star"/></svg></i>
+        <i class="sparkle" style="bottom:-10px;right:10%;width:34px;height:34px;animation-delay:.5s"><svg><use href="#star"/></svg></i>
+      </div>
+    </div>
+    <div class="scroll-cue"><span></span>Scroll</div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <div class="about-media reveal">
+        <div class="ph ph-a"><img src="assets/img/nails-mirror.jpg" alt="Almond nails with pink sparkle and chrome detail by ISALUX Nails" data-i18n-alt="alt.mirror" loading="lazy"></div>
+        <div class="ph ph-b"><img src="assets/img/nails-dark-sm.jpg" alt="Long almond pink nails by ISALUX Nails" data-i18n-alt="alt.dark" loading="lazy"></div>
+        <div class="ring" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+            <text font-family="Manrope" font-size="9.6" font-weight="700" letter-spacing="3.6" fill="#2B1F26"><textPath href="#circ">ISALUX NAILS ✦ NAIL ART ✦ ISALUX NAILS ✦ NAIL ART ✦</textPath></text>
+            <use href="#star" x="48" y="48" width="24" height="24"/>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow reveal" data-i18n="about.eyebrow">About ISALUX</span>
+        <h2 class="display reveal d1" data-i18n-html="about.title">Beautiful &amp; confident, <em>one set at a time.</em></h2>
+        <p class="mission reveal d2" data-i18n="about.mission">At Isa Luxe, my goal is to make every person feel beautiful and confident through the art of nails. I see nail art as a way to express creativity, personality, and individuality. I love exploring new designs and turning every set into a little piece of art, while making every client leave feeling their best.</p>
+        <ul class="values reveal d3">
+          <li data-i18n="v1">Creativity</li>
+          <li data-i18n="v2">Personality</li>
+          <li data-i18n="v3">Individuality</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section gallery" id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow reveal" data-i18n="gal.eyebrow">Gallery</span>
+          <h2 class="display reveal d1" data-i18n-html="gal.title">Recent <em>sets</em></h2>
+        </div>
+        <p class="lead reveal d2" data-i18n="gal.lead">A few of my latest designs. Bring your inspo and we'll create something just for you.</p>
+      </div>
+      <div class="g-grid">
+        <button class="g-item reveal" data-full="assets/img/nails-pink.jpg"><img src="assets/img/nails-pink-sm.jpg" alt="Pink almond nails with chrome stripes and crystals" data-i18n-alt="alt.pink" loading="lazy"></button>
+        <button class="g-item reveal d1" data-full="assets/img/nails-mirror.jpg"><img src="assets/img/nails-mirror-sm.jpg" alt="Almond nails with pink sparkle and chrome detail" data-i18n-alt="alt.mirror" loading="lazy"></button>
+        <button class="g-item reveal d2" data-full="assets/img/nails-dark.jpg"><img src="assets/img/nails-dark-sm.jpg" alt="Long almond pink nails" data-i18n-alt="alt.dark" loading="lazy"></button>
+        <a class="g-item g-cta reveal d3" href="#book">
+          <span class="display" data-i18n-html="gal.cta">Your set <em>could be next</em></span>
+          <span><span class="arrow"><svg width="22" height="22"><use href="#i-arrow"/></svg></span><small data-i18n="gal.ctaSmall">Book your appointment</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOOKING ============ -->
+  <section class="booking" id="book">
+    <div class="wrap">
+      <div class="book-panel reveal">
+        <i class="sparkle" style="top:36px;right:44px;"><svg><use href="#star"/></svg></i>
+        <i class="sparkle" style="bottom:40px;left:46%;width:22px;height:22px;animation-delay:1.4s"><svg><use href="#star"/></svg></i>
+        <div class="book-grid">
+          <div>
+            <span class="eyebrow" data-i18n="book.eyebrow">Appointments</span>
+            <h2 class="display" data-i18n-html="book.title">Book your <em>next set</em></h2>
+            <p class="lead" data-i18n="book.lead">Appointments are booked by message. Send me your idea or inspiration photos and I'll reply with my availability.</p>
+            <div class="steps">
+              <div class="step"><span class="n">01</span><p data-i18n="s1">Send me a message on WhatsApp or iMessage</p></div>
+              <div class="step"><span class="n">02</span><p data-i18n="s2">Share your idea or inspo photos</p></div>
+              <div class="step"><span class="n">03</span><p data-i18n="s3">We confirm your date and time</p></div>
+            </div>
+          </div>
+          <div class="channels">
+            <a class="channel js-wa" href="#book" target="_blank" rel="noopener">
+              <span class="ic ic-wa"><svg><use href="#i-wa"/></svg></span>
+              <span><b>WhatsApp</b><small data-i18n="ch.wa">Message me to book</small></span>
+              <span class="go"><svg width="18" height="18"><use href="#i-arrow"/></svg></span>
+            </a>
+            <a class="channel js-im" href="#book">
+              <span class="ic ic-im"><svg><use href="#i-msg"/></svg></span>
+              <span><b>iMessage</b><small data-i18n="ch.im">Text me from your iPhone</small></span>
+              <span class="go"><svg width="18" height="18"><use href="#i-arrow"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="f-logo" src="assets/img/logo.png" alt="ISALUX Nails" loading="lazy">
+    <p class="tag" data-i18n="foot.tag">Every set, a little piece of art.</p>
+    <div class="f-links">
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+      <a class="js-wa" href="#book" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="js-im" href="#book">iMessage</a>
+    </div>
+    <div class="f-bottom">© <span id="year"></span> ISALUX Nails. <span data-i18n="foot.rights">All rights reserved.</span></div>
+  </div>
+</footer>
+
+<a class="fab js-wa" id="fab" href="#book" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery">
+  <button class="lb-btn lb-close" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" aria-label="Previous">‹</button>
+  <img src="" alt="">
+  <button class="lb-btn lb-next" aria-label="Next">›</button>
+</div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN: pon aquí el número de teléfono de ISALUX.
+   Formato internacional, solo dígitos, con código de país.
+   Ejemplo EE. UU.: "16785551234"
+   ========================================================= */
+const PHONE = "";
+
+const I18N = {
+  en:{
+    "nav.about":"About","nav.gallery":"Gallery","nav.book":"Book","nav.cta":"Book now",
+    "hero.eyebrow":"Custom nail art",
+    "hero.title":"Every set, <em>a little piece of art.</em>",
+    "hero.lead":"Nail art designed to express your creativity, personality and individuality, so you leave feeling beautiful and confident.",
+    "hero.card1":"Made by hand","hero.card2":"Every set, one of a kind",
+    "cta.wa":"Book on WhatsApp","cta.im":"Text on iMessage",
+    "marquee":["Nail art","Creativity","Personality","Individuality","Beautiful & confident"],
+    "about.eyebrow":"About ISALUX",
+    "about.title":"Beautiful &amp; confident, <em>one set at a time.</em>",
+    "about.mission":"At Isa Luxe, my goal is to make every person feel beautiful and confident through the art of nails. I see nail art as a way to express creativity, personality, and individuality. I love exploring new designs and turning every set into a little piece of art, while making every client leave feeling their best.",
+    "v1":"Creativity","v2":"Personality","v3":"Individuality",
+    "gal.eyebrow":"Gallery","gal.title":"Recent <em>sets</em>",
+    "gal.lead":"A few of my latest designs. Bring your inspo and we'll create something just for you.",
+    "gal.cta":"Your set <em>could be next</em>","gal.ctaSmall":"Book your appointment",
+    "book.eyebrow":"Appointments","book.title":"Book your <em>next set</em>",
+    "book.lead":"Appointments are booked by message. Send me your idea or inspiration photos and I'll reply with my availability.",
+    "s1":"Send me a message on WhatsApp or iMessage","s2":"Share your idea or inspo photos","s3":"We confirm your date and time",
+    "ch.wa":"Message me to book","ch.im":"Text me from your iPhone",
+    "foot.tag":"Every set, a little piece of art.","foot.rights":"All rights reserved.",
+    "alt.pink":"Pink almond nails with chrome stripes and crystals by ISALUX Nails",
+    "alt.mirror":"Almond nails with pink sparkle and chrome detail by ISALUX Nails",
+    "alt.dark":"Long almond pink nails by ISALUX Nails",
+    "msg":"Hi ISALUX Nails! ✨ I'd like to book an appointment."
+  },
+  es:{
+    "nav.about":"Nosotros","nav.gallery":"Galería","nav.book":"Reservar","nav.cta":"Reservar",
+    "hero.eyebrow":"Nail art personalizado",
+    "hero.title":"Cada set, <em>una pequeña obra de arte.</em>",
+    "hero.lead":"Nail art pensado para expresar tu creatividad, personalidad e individualidad, para que te vayas sintiéndote hermosa y segura de ti misma.",
+    "hero.card1":"Hecho a mano","hero.card2":"Cada set es único",
+    "cta.wa":"Reservar por WhatsApp","cta.im":"Escribir por iMessage",
+    "marquee":["Nail art","Creatividad","Personalidad","Individualidad","Hermosa y segura"],
+    "about.eyebrow":"Sobre ISALUX",
+    "about.title":"Hermosa y segura, <em>un set a la vez.</em>",
+    "about.mission":"En Isa Luxe, mi objetivo es hacer que cada persona se sienta hermosa y segura de sí misma a través del arte de las uñas. Para mí, el nail art es una forma de expresar creatividad, personalidad e individualidad. Me encanta explorar nuevos diseños y convertir cada set en una pequeña obra de arte, haciendo que cada clienta se vaya sintiéndose aún más hermosa y segura de sí misma.",
+    "v1":"Creatividad","v2":"Personalidad","v3":"Individualidad",
+    "gal.eyebrow":"Galería","gal.title":"Sets <em>recientes</em>",
+    "gal.lead":"Algunos de mis diseños más recientes. Trae tu inspiración y creamos algo solo para ti.",
+    "gal.cta":"Tu set <em>puede ser el próximo</em>","gal.ctaSmall":"Agenda tu cita",
+    "book.eyebrow":"Citas","book.title":"Agenda tu <em>próximo set</em>",
+    "book.lead":"Las citas se agendan por mensaje. Envíame tu idea o fotos de inspiración y te respondo con mi disponibilidad.",
+    "s1":"Escríbeme por WhatsApp o iMessage","s2":"Comparte tu idea o fotos de inspiración","s3":"Confirmamos tu fecha y hora",
+    "ch.wa":"Escríbeme para reservar","ch.im":"Escríbeme desde tu iPhone",
+    "foot.tag":"Cada set, una pequeña obra de arte.","foot.rights":"Todos los derechos reservados.",
+    "alt.pink":"Uñas almendra rosadas con rayas cromadas y cristales de ISALUX Nails",
+    "alt.mirror":"Uñas almendra con brillo rosa y detalle cromado de ISALUX Nails",
+    "alt.dark":"Uñas almendra largas rosadas de ISALUX Nails",
+    "msg":"¡Hola ISALUX Nails! ✨ Me gustaría agendar una cita."
+  }
+};
+
+let lang = localStorage.getItem("isalux-lang") || ((navigator.language||"en").toLowerCase().startsWith("es") ? "es" : "en");
+
+function setLinks(){
+  const msg = encodeURIComponent(I18N[lang].msg);
+  const ok = PHONE.replace(/\D/g,"").length >= 8;
+  const digits = PHONE.replace(/\D/g,"");
+  document.querySelectorAll(".js-wa").forEach(a=>{
+    a.href = ok ? `https://wa.me/${digits}?text=${msg}` : "#book";
+    if(!ok) a.removeAttribute("target");
+  });
+  document.querySelectorAll(".js-im").forEach(a=>{
+    a.href = ok ? `sms:+${digits}&body=${msg}` : "#book";
+  });
+}
+
+function applyLang(l){
+  lang = l; localStorage.setItem("isalux-lang", l);
+  document.documentElement.lang = l;
+  const d = I18N[l];
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ const v=d[el.dataset.i18n]; if(v) el.textContent=v; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{ const v=d[el.dataset.i18nHtml]; if(v) el.innerHTML=v; });
+  document.querySelectorAll("[data-i18n-alt]").forEach(el=>{ const v=d[el.dataset.i18nAlt]; if(v) el.alt=v; });
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active", b.dataset.lang===l));
+  const words = d.marquee.map(w=>`<span>${w}</span>`).join("");
+  document.getElementById("marquee").innerHTML = words.repeat(4);
+  setLinks();
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>applyLang(b.dataset.lang)));
+applyLang(lang);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* Header + FAB on scroll, hero parallax */
+const header = document.getElementById("header"), fab = document.getElementById("fab"), heroArt = document.getElementById("heroArt");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function onScroll(){
+  const y = scrollY;
+  header.classList.toggle("scrolled", y > 30);
+  fab.classList.toggle("show", y > innerHeight * .6);
+  if(!reduce && y < innerHeight) heroArt.style.translate = `0 ${y * -.08}px`;
+}
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* Mobile menu */
+const burger = document.getElementById("burger"), menu = document.getElementById("mobileMenu");
+function toggleMenu(open){
+  menu.classList.toggle("open", open); burger.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", open); document.body.style.overflow = open ? "hidden" : "";
+}
+burger.addEventListener("click", ()=>toggleMenu(!menu.classList.contains("open")));
+menu.querySelectorAll("a").forEach(a=>a.addEventListener("click", ()=>toggleMenu(false)));
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15, rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* Lightbox */
+const items = [...document.querySelectorAll(".g-item[data-full]")];
+const lb = document.getElementById("lightbox"), lbImg = lb.querySelector("img");
+let cur = 0;
+function show(i){ cur = (i + items.length) % items.length; const im = items[cur].querySelector("img"); lbImg.src = items[cur].dataset.full; lbImg.alt = im.alt; }
+function openLb(i){ show(i); lb.classList.add("open"); document.body.style.overflow="hidden"; lb.querySelector(".lb-close").focus(); }
+function closeLb(){ lb.classList.remove("open"); document.body.style.overflow=""; items[cur].focus(); }
+items.forEach((it,i)=>it.addEventListener("click", ()=>openLb(i)));
+lb.querySelector(".lb-close").onclick = closeLb;
+lb.querySelector(".lb-prev").onclick = e=>{ e.stopPropagation(); show(cur-1); };
+lb.querySelector(".lb-next").onclick = e=>{ e.stopPropagation(); show(cur+1); };
+lb.addEventListener("click", e=>{ if(e.target===lb) closeLb(); });
+addEventListener("keydown", e=>{
+  if(!lb.classList.contains("open")) return;
+  if(e.key==="Escape") closeLb();
+  if(e.key==="ArrowLeft") show(cur-1);
+  if(e.key==="ArrowRight") show(cur+1);
+});
+</script>
+</body>
+</html>
